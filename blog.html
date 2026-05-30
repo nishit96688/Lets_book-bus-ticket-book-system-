@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - Lets Book</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+        }
+        .page-wrapper {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 60px 30px;
+        }
+        .hero-section {
+            text-align: center;
+            margin-bottom: 50px;
+            color: white;
+        }
+        .hero-section h1 {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            animation: fadeInDown 0.8s ease;
+        }
+        .hero-section h1 i {
+            margin-right: 15px;
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 50%;
+        }
+        .hero-section p {
+            font-size: 20px;
+            opacity: 0.9;
+            animation: fadeInUp 0.8s ease;
+        }
+        .content-card {
+            background: white;
+            border-radius: 40px;
+            padding: 40px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            animation: fadeIn 1s ease;
+        }
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        .blog-card {
+            background: #f8fafc;
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.3s;
+            border: 1px solid #e2e8f0;
+        }
+        .blog-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 35px rgba(0,0,0,0.1);
+            border-color: #2563eb;
+        }
+        .blog-image {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 56px;
+            transition: transform 0.3s;
+        }
+        .blog-card:hover .blog-image {
+            transform: scale(1.05);
+        }
+        .blog-content {
+            padding: 25px;
+        }
+        .blog-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 12px;
+            font-size: 12px;
+            color: #64748b;
+        }
+        .blog-meta i {
+            margin-right: 5px;
+            color: #2563eb;
+        }
+        .blog-content h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+        .blog-content p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .read-more {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: gap 0.3s;
+        }
+        .read-more:hover { gap: 10px; }
+        .newsletter {
+            background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+            border-radius: 24px;
+            padding: 40px;
+            text-align: center;
+            margin-top: 40px;
+        }
+        .newsletter h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .newsletter p {
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+        .newsletter-input {
+            display: flex;
+            gap: 12px;
+            max-width: 450px;
+            margin: 0 auto;
+        }
+        .newsletter-input input {
+            flex: 1;
+            padding: 14px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 50px;
+            font-size: 14px;
+            outline: none;
+        }
+        .newsletter-input input:focus {
+            border-color: #2563eb;
+        }
+        .newsletter-input button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .newsletter-input button:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+        .back-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 40px;
+            padding: 12px 28px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .back-home:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+            gap: 15px;
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @media (max-width: 1000px) {
+            .blog-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero-section h1 { font-size: 36px; }
+            .page-wrapper { padding: 30px 20px; }
+        }
+        @media (max-width: 700px) {
+            .blog-grid { grid-template-columns: 1fr; }
+            .newsletter-input { flex-direction: column; }
+            .content-card { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="hero-section">
+            <h1><i class="fas fa-blog"></i> Travel Blog</h1>
+            <p>Tips, stories, and inspiration for your next journey</p>
+        </div>
+
+        <div class="content-card">
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <div class="blog-image"><i class="fas fa-mountain"></i></div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="fas fa-calendar"></i> April 1, 2026</span>
+                            <span><i class="fas fa-clock"></i> 5 min read</span>
+                        </div>
+                        <h3>Top 10 Hill Stations to Visit This Summer</h3>
+                        <p>Escape the heat with our curated list of beautiful hill stations perfect for your summer getaway...</p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-image"><i class="fas fa-train"></i></div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="fas fa-calendar"></i> March 25, 2026</span>
+                            <span><i class="fas fa-clock"></i> 7 min read</span>
+                        </div>
+                        <h3>How to Plan a Budget Trip to Rajasthan</h3>
+                        <p>Travel smart with our budget-friendly Rajasthan travel guide covering palaces, deserts, and culture...</p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-image"><i class="fas fa-utensils"></i></div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="fas fa-calendar"></i> March 18, 2026</span>
+                            <span><i class="fas fa-clock"></i> 6 min read</span>
+                        </div>
+                        <h3>Street Food Guide: Mumbai to Delhi</h3>
+                        <p>A food lover's journey through India's most iconic cities. From vada pav to chole bhature...</p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="newsletter">
+                <h3><i class="fas fa-envelope"></i> Subscribe to Our Newsletter</h3>
+                <p>Get the latest travel tips and offers straight to your inbox</p>
+                <div class="newsletter-input">
+                    <input type="email" placeholder="Enter your email address">
+                   <button onclick="showToast('✅ Subscribed! Check your email for confirmation.', 'success')">Subscribe</button>
+                </div>
+            </div>
+
+            <a href="/" class="back-home"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>

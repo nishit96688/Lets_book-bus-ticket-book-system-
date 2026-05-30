@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQs - Lets Book</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+        }
+        .page-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 30px;
+        }
+        .hero-section {
+            text-align: center;
+            margin-bottom: 50px;
+            color: white;
+        }
+        .hero-section h1 {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            animation: fadeInDown 0.8s ease;
+        }
+        .hero-section h1 i {
+            margin-right: 15px;
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 50%;
+        }
+        .hero-section p {
+            font-size: 20px;
+            opacity: 0.9;
+            animation: fadeInUp 0.8s ease;
+        }
+        .search-bar {
+            max-width: 600px;
+            margin: 0 auto 40px;
+            background: white;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            padding: 5px 5px 5px 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .search-bar i {
+            color: #94a3b8;
+            font-size: 18px;
+        }
+        .search-bar input {
+            flex: 1;
+            border: none;
+            padding: 16px 12px;
+            font-size: 16px;
+            outline: none;
+            background: transparent;
+            font-family: 'Inter', sans-serif;
+        }
+        .search-bar button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .search-bar button:hover {
+            background: #1d4ed8;
+        }
+        .content-card {
+            background: white;
+            border-radius: 40px;
+            padding: 50px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            animation: fadeIn 1s ease;
+        }
+        .faq-category {
+            margin-bottom: 40px;
+        }
+        .faq-category h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 4px solid #2563eb;
+            padding-left: 16px;
+        }
+        .faq-category h2 i {
+            color: #2563eb;
+        }
+        .faq-item {
+            margin-bottom: 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        .faq-item:hover {
+            border-color: #2563eb;
+        }
+        .faq-question {
+            background: #f8fafc;
+            padding: 18px 24px;
+            font-weight: 600;
+            color: #0f172a;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+        }
+        .faq-question:hover {
+            background: #eef2ff;
+        }
+        .faq-question i {
+            color: #2563eb;
+            transition: transform 0.3s;
+        }
+        .faq-answer {
+            padding: 0 24px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            color: #475569;
+            line-height: 1.7;
+            background: white;
+        }
+        .faq-answer.show {
+            padding: 20px 24px;
+            max-height: 500px;
+        }
+        .contact-section {
+            background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+            border-radius: 28px;
+            padding: 40px;
+            text-align: center;
+            margin-top: 40px;
+        }
+        .contact-section i {
+            font-size: 48px;
+            color: #2563eb;
+            margin-bottom: 15px;
+        }
+        .contact-section h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #0f172a;
+        }
+        .contact-section p {
+            color: #475569;
+            margin-bottom: 20px;
+        }
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .contact-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .contact-btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+        .back-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 40px;
+            padding: 12px 28px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .back-home:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+            gap: 15px;
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @media (max-width: 768px) {
+            .hero-section h1 { font-size: 36px; }
+            .page-wrapper { padding: 30px 20px; }
+            .content-card { padding: 30px; }
+            .search-bar { flex-wrap: wrap; background: transparent; box-shadow: none; gap: 10px; }
+            .search-bar input { background: white; border-radius: 50px; padding: 14px 20px; }
+            .search-bar button { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="hero-section">
+            <h1><i class="fas fa-question-circle"></i> Frequently Asked Questions</h1>
+            <p>Find answers to common questions about Lets Book</p>
+        </div>
+
+        <div class="search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Search FAQs...">
+            <button onclick="searchFaqs()">Search</button>
+        </div>
+
+        <div class="content-card">
+            <!-- Booking & Cancellation -->
+            <div class="faq-category">
+                <h2><i class="fas fa-ticket-alt"></i> Booking & Cancellation</h2>
+                
+                <div class="faq-item" data-title="book ticket booking how to">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        How do I book a bus ticket on Lets Book?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Booking a ticket is easy! Simply enter your source and destination, select your travel date, choose a bus from the available options, select your preferred seats, fill in passenger details, and complete the payment. You'll receive a confirmation email and SMS with your ticket.
+                    </div>
+                </div>
+
+                <div class="faq-item" data-title="cancel cancellation how to cancel">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        How can I cancel my booking?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        You can cancel your booking from the "My Bookings" page. Find your booking and click the "Cancel Booking" button. Cancellation is free up to 4 hours before departure. After that, cancellation charges may apply.
+                    </div>
+                </div>
+
+                <div class="faq-item" data-title="refund money refund timeline">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        How long does it take to get a refund?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Refunds are processed within 5-7 business days. For UPI and net banking, it takes 3-5 days. For credit/debit cards, it takes 5-7 days. For cash payments, refunds are issued via bank transfer within 7-10 days.
+                    </div>
+                </div>
+
+                <div class="faq-item" data-title="change date reschedule modify">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        Can I change my travel date after booking?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Currently, we don't support date changes directly. You can cancel your existing booking (free up to 4 hours before departure) and book a new one for your preferred date.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment & Offers -->
+            <div class="faq-category">
+                <h2><i class="fas fa-credit-card"></i> Payment & Offers</h2>
+                
+                <div class="faq-item" data-title="payment methods pay upi card cash">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        What payment methods are accepted?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        We accept Cash (pay at boarding), UPI (Google Pay, PhonePe, etc.), Credit/Debit Cards (Visa, Mastercard, RuPay), and Net Banking. Cash is currently the fully functional option, other methods are coming soon!
+                    </div>
+                </div>
+
+                <div class="faq-item" data-title="offer coupon code discount apply">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        How can I apply an offer code?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        On the booking page, you'll find an "Enter offer code" section. Enter your coupon code and click "Apply". The discount will be automatically applied to your total amount if the offer is valid.
+                    </div>
+                </div>
+
+                <div class="faq-item" data-title="first20 offer new user">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        What is the FIRST20 offer?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        FIRST20 is our special offer for new users! You get 20% off on your first bus booking with Lets Book. Use code <strong>FIRST20</strong> at checkout.
+                    </div>
+                </div>
+
+                <div class="faq-item" data-title="group30 group discount">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        Is there a discount for group travel?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Yes! Use code <strong>GROUP30</strong> to get 30% off when booking for 5 or more passengers in a single transaction.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Travel & Boarding -->
+            <div class="faq-category">
+                <h2><i class="fas fa-bus"></i> Travel & Boarding</h2>
+                
+                <div class="faq-item" data-title="boarding point pickup location">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        Where is my boarding point?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Your boarding point details are mentioned in your ticket. You'll receive the exact location, landmark, and contact number of the bus operator. Please reach the boarding point at least 30 minutes before departure.
+                    </div>
+                </div>
+
+                <div class="faq-item" data-title="id proof document required">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        What documents do I need for boarding?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        You need to carry a valid government-issued ID proof (Aadhar Card, Driver's License, Passport, or Voter ID) along with your ticket (digital or print). The name on the ID should match the passenger name on the ticket.
+                    </div>
+                </div>
+
+                <div class="faq-item" data-title="luggage baggage allowance">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        What is the luggage allowance?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Most buses allow one suitcase (up to 15kg) and one handbag per passenger. For oversized luggage, please contact the bus operator directly. Charges may apply for extra luggage.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Account -->
+            <div class="faq-category">
+                <h2><i class="fas fa-user"></i> Account & Profile</h2>
+                
+                <div class="faq-item" data-title="forgot password reset">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        How do I reset my password?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Click on "Forgot Password" on the login page. Enter your registered email address, and we'll send you a link to reset your password. Follow the instructions in the email to create a new password.
+                    </div>
+                </div>
+
+                <div class="faq-item" data-title="update profile change name phone">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        How can I update my profile information?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Log in to your account, click on your profile icon in the top right, and select "Profile Settings". From there, you can update your name, phone number, and password.
+                    </div>
+                </div>
+
+                <div class="faq-item" data-title="booking history past bookings">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        Where can I see my past bookings?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        All your completed and cancelled bookings are available in the "Ticket History" page. You can access it from your profile menu or directly at /history.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Support -->
+            <div class="contact-section">
+                <i class="fas fa-headset"></i>
+                <h3>Still have questions?</h3>
+                <p>Our customer support team is available 24/7 to help you</p>
+                <div class="contact-buttons">
+                    <button class="contact-btn" onclick="window.location.href='mailto:support@letsbook.com'"><i class="fas fa-envelope"></i> Email Support</button>
+                   <button class="contact-btn" onclick="showToast('Call us at: 1800-123-4567', 'info')"><i class="fas fa-phone"></i> Call 24/7</button>
+                </div>
+            </div>
+
+            <a href="/" class="back-home"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        </div>
+    </div>
+
+    <script>
+        function toggleFaq(element) {
+            const answer = element.nextElementSibling;
+            const icon = element.querySelector('i');
+            
+            // Close other open FAQs
+            const allAnswers = document.querySelectorAll('.faq-answer');
+            const allIcons = document.querySelectorAll('.faq-question i');
+            
+            allAnswers.forEach(ans => {
+                if (ans !== answer && ans.classList.contains('show')) {
+                    ans.classList.remove('show');
+                }
+            });
+            allIcons.forEach(ic => {
+                if (ic !== icon) {
+                    ic.style.transform = 'rotate(0deg)';
+                }
+            });
+            
+            // Toggle current
+            answer.classList.toggle('show');
+            icon.style.transform = answer.classList.contains('show') ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
+
+        function searchFaqs() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const faqItems = document.querySelectorAll('.faq-item');
+            let hasResults = false;
+            
+            faqItems.forEach(item => {
+                const title = item.getAttribute('data-title') || '';
+                const question = item.querySelector('.faq-question').innerText.toLowerCase();
+                
+                if (title.includes(searchTerm) || question.includes(searchTerm) || searchTerm === '') {
+                    item.style.display = 'block';
+                    hasResults = true;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+            
+            if (!hasResults && searchTerm !== '') {
+                showToast('No results found. Try searching for "cancel", "refund", "payment", or "password".', 'info');
+            }
+        }
+        
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') searchFaqs();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cancellation Policy - Lets Book</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+        }
+        .page-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 30px;
+        }
+        .hero-section {
+            text-align: center;
+            margin-bottom: 50px;
+            color: white;
+        }
+        .hero-section h1 {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            animation: fadeInDown 0.8s ease;
+        }
+        .hero-section h1 i {
+            margin-right: 15px;
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 50%;
+        }
+        .hero-section p {
+            font-size: 20px;
+            opacity: 0.9;
+            animation: fadeInUp 0.8s ease;
+        }
+        .content-card {
+            background: white;
+            border-radius: 40px;
+            padding: 50px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            animation: fadeIn 1s ease;
+        }
+        .policy-section {
+            background: #f8fafc;
+            border-radius: 24px;
+            padding: 28px;
+            margin-bottom: 24px;
+            transition: all 0.3s;
+            border: 1px solid #e2e8f0;
+        }
+        .policy-section:hover {
+            border-color: #2563eb;
+            transform: translateX(5px);
+        }
+        .policy-section h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .policy-section h2 i {
+            color: #2563eb;
+            font-size: 24px;
+        }
+        .policy-section p {
+            color: #475569;
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+        .refund-table {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+        .refund-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 16px 20px;
+            border-bottom: 1px solid #e2e8f0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .refund-row:last-child {
+            border-bottom: none;
+        }
+        .refund-label {
+            font-weight: 600;
+            color: #0f172a;
+        }
+        .refund-value {
+            color: #2563eb;
+            font-weight: 600;
+        }
+        .info-box {
+            background: #dbeafe;
+            padding: 16px 20px;
+            border-radius: 16px;
+            margin-top: 15px;
+            color: #1e40af;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .back-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 40px;
+            padding: 12px 28px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .back-home:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+            gap: 15px;
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @media (max-width: 768px) {
+            .hero-section h1 { font-size: 36px; }
+            .page-wrapper { padding: 30px 20px; }
+            .content-card { padding: 30px; }
+            .refund-row { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="hero-section">
+            <h1><i class="fas fa-ban"></i> Cancellation Policy</h1>
+            <p>Flexible cancellations made simple</p>
+        </div>
+
+        <div class="content-card">
+            <div class="policy-section">
+                <h2><i class="fas fa-clock"></i> Standard Cancellation Policy</h2>
+                <p>At Lets Book, we understand that plans can change. Our cancellation policy is designed to be fair, transparent, and customer-friendly.</p>
+            </div>
+
+            <div class="policy-section">
+                <h2><i class="fas fa-charging-station"></i> Cancellation Charges</h2>
+                <div class="refund-table">
+                    <div class="refund-row">
+                        <span class="refund-label"><i class="fas fa-check-circle" style="color: #10b981;"></i> Free Cancellation</span>
+                        <span class="refund-value">Up to 4 hrs before → 100% refund</span>
+                    </div>
+                    <div class="refund-row">
+                        <span class="refund-label"><i class="fas fa-exclamation-triangle" style="color: #f59e0b;"></i> Late Cancellation</span>
+                        <span class="refund-value">Less than 4 hrs before → 50% refund</span>
+                    </div>
+                    <div class="refund-row">
+                        <span class="refund-label"><i class="fas fa-times-circle" style="color: #ef4444;"></i> No Show</span>
+                        <span class="refund-value">Missed the bus → No refund</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="policy-section">
+                <h2><i class="fas fa-mouse-pointer"></i> How to Cancel</h2>
+                <p><i class="fas fa-arrow-right" style="color:#2563eb; margin-right:8px;"></i> <strong>Login</strong> → <strong>My Bookings</strong> → Select Booking → <strong>Cancel Booking</strong></p>
+                <div class="info-box">
+                    <i class="fas fa-info-circle" style="font-size: 20px;"></i>
+                    Cancellation option is available until 1 hour before departure time.
+                </div>
+            </div>
+
+            <div class="policy-section">
+                <h2><i class="fas fa-wallet"></i> Refund Timeline</h2>
+                <p>Refunds are processed within <strong>5-7 business days</strong> to your original payment method. For cash payments, refunds are issued via bank transfer within 7-10 business days.</p>
+            </div>
+
+            <a href="/" class="back-home"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security - Lets Book</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+        }
+        .page-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 30px;
+        }
+        .hero-section {
+            text-align: center;
+            margin-bottom: 50px;
+            color: white;
+        }
+        .hero-section h1 {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            animation: fadeInDown 0.8s ease;
+        }
+        .hero-section h1 i {
+            margin-right: 15px;
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 50%;
+        }
+        .hero-section p {
+            font-size: 20px;
+            opacity: 0.9;
+            animation: fadeInUp 0.8s ease;
+        }
+        .content-card {
+            background: white;
+            border-radius: 40px;
+            padding: 50px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            animation: fadeIn 1s ease;
+        }
+        .security-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin: 30px 0;
+        }
+        .security-card {
+            background: #f8fafc;
+            border-radius: 24px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid #e2e8f0;
+        }
+        .security-card:hover {
+            transform: translateY(-5px);
+            border-color: #2563eb;
+        }
+        .security-card i {
+            font-size: 42px;
+            color: #2563eb;
+            margin-bottom: 15px;
+        }
+        .security-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .security-card p {
+            font-size: 13px;
+            color: #64748b;
+        }
+        .content-card h2 {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 30px 0 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .content-card h2 i {
+            color: #2563eb;
+        }
+        .content-card p {
+            color: #475569;
+            line-height: 1.7;
+        }
+        .back-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 40px;
+            padding: 12px 28px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+        .back-home:hover {
+            background: #1d4ed8;
+            gap: 15px;
+        }
+        @media (max-width: 900px) {
+            .security-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero-section h1 { font-size: 36px; }
+        }
+        @media (max-width: 600px) {
+            .security-grid { grid-template-columns: 1fr; }
+            .page-wrapper { padding: 30px 20px; }
+            .content-card { padding: 30px; }
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="hero-section">
+            <h1><i class="fas fa-shield-virus"></i> Security at Lets Book</h1>
+            <p>Your safety is our top priority</p>
+        </div>
+
+        <div class="content-card">
+            <div class="security-grid">
+                <div class="security-card"><i class="fas fa-lock"></i><h3>SSL Encryption</h3><p>256-bit SSL encryption for all data transmission</p></div>
+                <div class="security-card"><i class="fas fa-database"></i><h3>Secure Storage</h3><p>Encrypted databases with regular backups</p></div>
+                <div class="security-card"><i class="fas fa-user-check"></i><h3>2FA Available</h3><p>Two-factor authentication for accounts</p></div>
+                <div class="security-card"><i class="fas fa-shield-alt"></i><h3>PCI DSS Compliant</h3><p>Secure payment processing</p></div>
+                <div class="security-card"><i class="fas fa-code-branch"></i><h3>Regular Audits</h3><p>Weekly security vulnerability scans</p></div>
+                <div class="security-card"><i class="fas fa-bug"></i><h3>Bug Bounty</h3><p>Rewards for responsible disclosure</p></div>
+            </div>
+
+            <h2><i class="fas fa-key"></i> Account Security Tips</h2>
+            <ul style="margin: 15px 0 15px 25px; color:#475569; line-height:1.7;">
+                <li>Use a strong, unique password for your Lets Book account</li>
+                <li>Never share your OTP or password with anyone</li>
+                <li>Always log out from shared devices</li>
+                <li>Enable 2FA for additional security</li>
+                <li>Report suspicious activity immediately to security@letsbook.com</li>
+            </ul>
+
+            <h2><i class="fas fa-flag-checkered"></i> Report a Security Issue</h2>
+            <p>If you discover a security vulnerability, please report it to us at <strong>security@letsbook.com</strong>. We take all reports seriously and will respond within 48 hours.</p>
+
+            <a href="/" class="back-home"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>

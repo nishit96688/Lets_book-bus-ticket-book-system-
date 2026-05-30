@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offers & Coupons - Lets Book</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: #f8fafc;
+            font-family: 'Inter', sans-serif;
+        }
+        .offers-container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .page-header h1 {
+            font-size: 36px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 12px;
+        }
+        .page-header h1 i {
+            color: #f59e0b;
+            margin-right: 12px;
+        }
+        .page-header p {
+            color: #64748b;
+            font-size: 18px;
+        }
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .offer-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            position: relative;
+        }
+        .offer-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+        .offer-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #f59e0b;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .offer-icon {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            padding: 40px;
+            text-align: center;
+        }
+        .offer-icon i {
+            font-size: 60px;
+            color: #f59e0b;
+        }
+        .offer-content {
+            padding: 24px;
+            text-align: center;
+        }
+        .offer-content h3 {
+            font-size: 22px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+        .offer-description {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        .offer-discount {
+            font-size: 36px;
+            font-weight: 800;
+            color: #f59e0b;
+            margin: 15px 0;
+        }
+        .offer-discount span {
+            font-size: 16px;
+            font-weight: 500;
+        }
+        .offer-code-box {
+            background: #f8fafc;
+            border: 2px dashed #e2e8f0;
+            border-radius: 50px;
+            padding: 12px 20px;
+            margin: 15px 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .offer-code-box:hover {
+            background: #eef2ff;
+            border-color: #2563eb;
+        }
+        .offer-code {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #2563eb;
+        }
+        .copy-icon {
+            color: #64748b;
+            font-size: 14px;
+        }
+        .offer-validity {
+            font-size: 11px;
+            color: #94a3b8;
+            margin-top: 10px;
+        }
+        .apply-btn {
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 15px;
+            width: 100%;
+        }
+        .apply-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+        }
+        .toast-message {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1e293b;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 14px;
+            z-index: 10000;
+            animation: slideUp 0.3s ease;
+        }
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+        .back-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 40px;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .featured-offer {
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            color: white;
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        .featured-offer h2 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+        .featured-offer p {
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        .featured-code {
+            background: rgba(255,255,255,0.2);
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            margin: 15px 0;
+        }
+        @media (max-width: 900px) {
+            .offers-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 600px) {
+            .offers-grid { grid-template-columns: 1fr; }
+            .featured-offer { padding: 30px 20px; }
+            .featured-code { font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="offers-container">
+        <div class="page-header">
+            <h1><i class="fas fa-tag"></i> Exclusive Offers & Coupons</h1>
+            <p>Save big on your next bus journey with these amazing deals</p>
+        </div>
+
+        <!-- Featured Offer -->
+        <div class="featured-offer">
+            <i class="fas fa-crown" style="font-size: 40px; margin-bottom: 15px;"></i>
+            <h2>🎉 First Time User Special</h2>
+            <p>Get flat 20% OFF on your very first booking with Lets Book</p>
+            <div class="featured-code">FIRST20</div>
+            <p style="margin-top: 15px; font-size: 14px;">*Valid for new users only</p>
+        </div>
+
+        <!-- Offers Grid -->
+        <div class="offers-grid" id="offersGrid">
+            <!-- Offer cards will be loaded dynamically -->
+        </div>
+
+        <!-- How to Use Section -->
+        <div style="background: white; border-radius: 24px; padding: 40px; margin-top: 40px;">
+            <h3 style="font-size: 24px; font-weight: 700; margin-bottom: 20px; text-align: center;">
+                <i class="fas fa-question-circle" style="color: #2563eb;"></i> How to Use Offers?
+            </h3>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 30px;">
+                <div style="text-align: center;">
+                    <div style="width: 50px; height: 50px; background: #eef2ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px;">
+                        <span style="font-size: 24px; font-weight: 800; color: #2563eb;">1</span>
+                    </div>
+                    <h4 style="font-weight: 700;">Search & Select Bus</h4>
+                    <p style="color: #64748b; font-size: 14px;">Find your preferred bus and select seats</p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="width: 50px; height: 50px; background: #eef2ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px;">
+                        <span style="font-size: 24px; font-weight: 800; color: #2563eb;">2</span>
+                    </div>
+                    <h4 style="font-weight: 700;">Enter Offer Code</h4>
+                    <p style="color: #64748b; font-size: 14px;">On booking page, click "Apply Offer" and enter code</p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="width: 50px; height: 50px; background: #eef2ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px;">
+                        <span style="font-size: 24px; font-weight: 800; color: #2563eb;">3</span>
+                    </div>
+                    <h4 style="font-weight: 700;">Enjoy Discount</h4>
+                    <p style="color: #64748b; font-size: 14px;">Discount applied automatically, pay less!</p>
+                </div>
+            </div>
+        </div>
+
+        <a href="/" class="back-home"><i class="fas fa-arrow-left"></i> Back to Home</a>
+    </div>
+
+    <script>
+        // Offers data from database
+        const offers = [
+            {
+                id: 1,
+                title: "First Booking",
+                description: "Get 20% off on your first bus booking with Lets Book",
+                code: "FIRST20",
+                discount: 20,
+                icon: "fa-gift",
+                color: "#f59e0b",
+                valid_until: "2026-04-20"
+            },
+            {
+                id: 2,
+                title: "Group Travel",
+                description: "30% off for 5+ passengers. Perfect for family trips!",
+                code: "GROUP30",
+                discount: 30,
+                icon: "fa-users",
+                color: "#10b981",
+                valid_until: "2026-04-20"
+            },
+            {
+                id: 3,
+                title: "Weekend Special",
+                description: "15% off on weekend bookings. Plan your getaway!",
+                code: "WEEKEND15",
+                discount: 15,
+                icon: "fa-calendar-week",
+                color: "#8b5cf6",
+                valid_until: "2026-04-20"
+            }
+        ];
+
+        function displayOffers() {
+            const grid = document.getElementById('offersGrid');
+            if (!grid) return;
+
+            let html = '';
+            offers.forEach(offer => {
+                html += `
+                    <div class="offer-card">
+                        <div class="offer-badge">${offer.discount}% OFF</div>
+                        <div class="offer-icon" style="background: linear-gradient(135deg, #fef3c7, #fde68a);">
+                            <i class="fas ${offer.icon}" style="color: ${offer.color};"></i>
+                        </div>
+                        <div class="offer-content">
+                            <h3>${offer.title}</h3>
+                            <p class="offer-description">${offer.description}</p>
+                            <div class="offer-discount">
+                                ${offer.discount}<span>% OFF</span>
+                            </div>
+                            <div class="offer-code-box" onclick="copyToClipboard('${offer.code}')">
+                                <span class="offer-code">${offer.code}</span>
+                                <i class="fas fa-copy copy-icon"></i>
+                            </div>
+                            <div class="offer-validity">
+                                <i class="fas fa-calendar-alt"></i> Valid till ${offer.valid_until}
+                            </div>
+                            <button class="apply-btn" onclick="applyOfferAndBook('${offer.code}')">
+                                <i class="fas fa-ticket-alt"></i> Apply & Book Now
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            grid.innerHTML = html;
+        }
+
+        function copyToClipboard(code) {
+            navigator.clipboard.writeText(code);
+            showToast(`✅ Coupon code ${code} copied! Use it at checkout.`, 'success');
+        }
+
+        function applyOfferAndBook(code) {
+            // Store offer code in session storage
+            sessionStorage.setItem('applyOffer', code);
+            showToast(`🎉 ${code} offer ready! Please select a bus to continue.`, 'success');
+            
+            // Redirect to home page after 1.5 seconds
+            setTimeout(() => {
+                window.location.href = '/';
+            }, 1500);
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = 'toast-message';
+            toast.innerHTML = `<i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-info-circle'}"></i> ${message}`;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // Load offers on page load
+        document.addEventListener('DOMContentLoaded', displayOffers);
+
+        // Check for pre-selected offer from session
+        if (sessionStorage.getItem('applyOffer')) {
+            const offerCode = sessionStorage.getItem('applyOffer');
+            showToast(`🎉 ${offerCode} offer is ready! Select a bus and it will be applied automatically.`, 'success');
+            sessionStorage.removeItem('applyOffer');
+        }
+    </script>
+</body>
+</html>

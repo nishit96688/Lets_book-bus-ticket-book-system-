@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Careers - Lets Book</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+        }
+        .page-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 30px;
+        }
+        .hero-section {
+            text-align: center;
+            margin-bottom: 50px;
+            color: white;
+        }
+        .hero-section h1 {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            animation: fadeInDown 0.8s ease;
+        }
+        .hero-section h1 i {
+            margin-right: 15px;
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 50%;
+        }
+        .hero-section p {
+            font-size: 20px;
+            opacity: 0.9;
+            animation: fadeInUp 0.8s ease;
+        }
+        .content-card {
+            background: white;
+            border-radius: 40px;
+            padding: 40px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            animation: fadeIn 1s ease;
+        }
+        .culture-badge {
+            background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+            border-radius: 60px;
+            padding: 15px 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+        .culture-badge i {
+            font-size: 24px;
+            color: #2563eb;
+        }
+        .culture-badge span {
+            font-weight: 600;
+            color: #1e40af;
+        }
+        .job-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .job-card {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            transition: all 0.3s;
+            border: 1px solid #e2e8f0;
+        }
+        .job-card:hover {
+            transform: translateX(8px);
+            background: #eef2ff;
+            border-color: #2563eb;
+        }
+        .job-info h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+        .job-tags {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+        .job-tag {
+            font-size: 12px;
+            padding: 4px 12px;
+            background: white;
+            border-radius: 30px;
+            color: #475569;
+        }
+        .job-tag i {
+            margin-right: 5px;
+            color: #2563eb;
+        }
+        .apply-btn {
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .apply-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37,99,235,0.3);
+        }
+        .perks-section {
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+            border-radius: 24px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+        .perks-section h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        .perks-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        .perk-item {
+            text-align: center;
+            padding: 15px;
+        }
+        .perk-item i {
+            font-size: 32px;
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+        .perk-item span {
+            font-size: 13px;
+            color: #475569;
+        }
+        .back-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 40px;
+            padding: 12px 28px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .back-home:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+            gap: 15px;
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @media (max-width: 900px) {
+            .perks-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero-section h1 { font-size: 36px; }
+            .page-wrapper { padding: 30px 20px; }
+            .content-card { padding: 30px; }
+        }
+        @media (max-width: 600px) {
+            .perks-grid { grid-template-columns: 1fr; }
+            .job-card { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="hero-section">
+            <h1><i class="fas fa-briefcase"></i> Join Our Team</h1>
+            <p>Build the future of travel with us</p>
+        </div>
+
+        <div class="content-card">
+            <div class="culture-badge">
+                <i class="fas fa-heart"></i>
+                <span>Great Place to Work Certified ✨</span>
+            </div>
+
+            <div class="job-list">
+                <div class="job-card">
+                    <div class="job-info">
+                        <h3>Senior Full Stack Developer</h3>
+                        <div class="job-tags">
+                            <span class="job-tag"><i class="fas fa-map-marker-alt"></i> Bangalore (Remote)</span>
+                            <span class="job-tag"><i class="fas fa-clock"></i> Full Time</span>
+                            <span class="job-tag"><i class="fas fa-chart-line"></i> 4-6 Years</span>
+                        </div>
+                        <p style="margin-top: 8px;">💵 Salary: ₹20-30 LPA | 🎁 Equity Available</p>
+                    </div>
+                    <button class="apply-btn" onclick="showToast('📧 Send your resume to careers@letsbook.com' , 'info')">Apply Now →</button>
+                </div>
+                <div class="job-card">
+                    <div class="job-info">
+                        <h3>Product Manager</h3>
+                        <div class="job-tags">
+                            <span class="job-tag"><i class="fas fa-map-marker-alt"></i> Mumbai</span>
+                            <span class="job-tag"><i class="fas fa-clock"></i> Full Time</span>
+                            <span class="job-tag"><i class="fas fa-chart-line"></i> 3-5 Years</span>
+                        </div>
+                        <p style="margin-top: 8px;">💵 Salary: ₹18-25 LPA | 🎯 Leadership Role</p>
+                    </div>
+                    <button class="apply-btn" onclick="showToast('📧 Send your resume to careers@letsbook.com', 'info')">Apply Now →</button>
+                </div>
+                <div class="job-card">
+                    <div class="job-info">
+                        <h3>Customer Support Executive</h3>
+                        <div class="job-tags">
+                            <span class="job-tag"><i class="fas fa-map-marker-alt"></i> Delhi</span>
+                            <span class="job-tag"><i class="fas fa-clock"></i> Full Time</span>
+                            <span class="job-tag"><i class="fas fa-chart-line"></i> 1-2 Years</span>
+                        </div>
+                        <p style="margin-top: 8px;">💵 Salary: ₹3-5 LPA | 🎓 Training Provided</p>
+                    </div>
+                    <button class="apply-btn" onclick="showToast('📧 Send your resume to careers@letsbook.com', 'info')">Apply Now →</button>
+                </div>
+                <div class="job-card">
+                    <div class="job-info">
+                        <h3>Marketing Intern</h3>
+                        <div class="job-tags">
+                            <span class="job-tag"><i class="fas fa-map-marker-alt"></i> Remote</span>
+                            <span class="job-tag"><i class="fas fa-clock"></i> Internship</span>
+                            <span class="job-tag"><i class="fas fa-graduation-cap"></i> 0-1 Years</span>
+                        </div>
+                        <p style="margin-top: 8px;">💵 Stipend: ₹15,000/month | 🚀 PPO Opportunity</p>
+                    </div>
+                    <button class="apply-btn" onclick="showToast('📧 Send your resume to careers@letsbook.com', 'info')">Apply Now →</button>
+                </div>
+            </div>
+
+            <div class="perks-section">
+                <h3><i class="fas fa-gift"></i> Why Work With Us?</h3>
+                <div class="perks-grid">
+                    <div class="perk-item"><i class="fas fa-laptop-house"></i><span>Remote First</span></div>
+                    <div class="perk-item"><i class="fas fa-chart-line"></i><span>Growth Opportunities</span></div>
+                    <div class="perk-item"><i class="fas fa-heartbeat"></i><span>Health Insurance</span></div>
+                    <div class="perk-item"><i class="fas fa-coffee"></i><span>Free Snacks & Coffee</span></div>
+                </div>
+            </div>
+
+            <a href="/" class="back-home"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>

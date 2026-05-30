@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Refund Policy - Lets Book</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+        }
+        .page-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 30px;
+        }
+        .hero-section {
+            text-align: center;
+            margin-bottom: 50px;
+            color: white;
+        }
+        .hero-section h1 {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            animation: fadeInDown 0.8s ease;
+        }
+        .hero-section h1 i {
+            margin-right: 15px;
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 50%;
+        }
+        .hero-section p {
+            font-size: 20px;
+            opacity: 0.9;
+            animation: fadeInUp 0.8s ease;
+        }
+        .content-card {
+            background: white;
+            border-radius: 40px;
+            padding: 50px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            animation: fadeIn 1s ease;
+        }
+        .refund-card {
+            background: #f8fafc;
+            border-radius: 24px;
+            padding: 28px;
+            margin-bottom: 24px;
+            transition: all 0.3s;
+            border-left: 4px solid #2563eb;
+        }
+        .refund-card:hover {
+            transform: translateX(5px);
+            background: #f1f5f9;
+        }
+        .refund-card h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .refund-card h2 i {
+            color: #2563eb;
+        }
+        .refund-card p {
+            color: #475569;
+            line-height: 1.7;
+        }
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+        .timeline-item {
+            background: white;
+            padding: 18px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s;
+        }
+        .timeline-item:hover {
+            border-color: #2563eb;
+            transform: translateY(-3px);
+        }
+        .timeline-item .method {
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .timeline-item .days {
+            color: #2563eb;
+            font-weight: 800;
+            font-size: 20px;
+            margin-top: 8px;
+        }
+        .badge {
+            display: inline-block;
+            background: #10b981;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+        .back-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 40px;
+            padding: 12px 28px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .back-home:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+            gap: 15px;
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @media (max-width: 768px) {
+            .hero-section h1 { font-size: 36px; }
+            .page-wrapper { padding: 30px 20px; }
+            .content-card { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="hero-section">
+            <h1><i class="fas fa-money-bill-wave"></i> Refund Policy</h1>
+            <p>Fast & hassle-free refunds</p>
+        </div>
+
+        <div class="content-card">
+            <div class="refund-card">
+                <h2><i class="fas fa-sync-alt"></i> Refund Process</h2>
+                <p>Once your cancellation is confirmed, we initiate the refund process immediately. No paperwork, no hidden charges — just a smooth experience.</p>
+            </div>
+
+            <div class="refund-card">
+                <h2><i class="fas fa-hourglass-half"></i> Refund Timeline</h2>
+                <div class="timeline-grid">
+                    <div class="timeline-item">
+                        <span class="method">💳 Credit/Debit Card</span>
+                        <div class="days">5-7 days</div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="method">📱 UPI / Net Banking</span>
+                        <div class="days">3-5 days</div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="method">💵 Cash Payment</span>
+                        <div class="days">7-10 days</div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="method">👛 Wallet</span>
+                        <div class="days">24-48 hrs</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="refund-card">
+                <h2><i class="fas fa-percent"></i> Partial Refunds</h2>
+                <p>If you cancel within <strong>4 hours of departure</strong>, you will receive a <strong>50% refund</strong> of the ticket amount.</p>
+            </div>
+
+            <div class="refund-card">
+                <h2><i class="fas fa-bus"></i> Bus Cancellation by Operator</h2>
+                <p>If the bus operator cancels the trip, you will receive a <strong>100% full refund</strong> within 3-5 business days.</p>
+                <span class="badge"><i class="fas fa-shield-alt"></i> Full Refund Guaranteed</span>
+            </div>
+
+            <a href="/" class="back-home"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>

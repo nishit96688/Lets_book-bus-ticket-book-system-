@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lets Book - India's Premium Bus Booking Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Loading Bar -->
+    <div class="loading-progress"></div>
+
+    <!-- Modern Intro Animation -->
+    <div class="intro-overlay" id="introOverlay">
+        <div class="intro-content">
+            <div class="intro-logo">
+                <svg width="80" height="80" viewBox="0 0 100 100" fill="none">
+                    <path d="M20,50 L80,50 M50,20 L50,80 M30,30 L70,70 M70,30 L30,70" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="50" cy="50" r="45" stroke="url(#grad)" stroke-width="2" fill="none"/>
+                    <defs>
+                        <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#2563eb"/>
+                            <stop offset="100%" stop-color="#7c3aed"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <div class="intro-title">
+                <h1>Lets Book</h1>
+                <p>Travel Smart, Travel Safe</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="logo-section">
+                <div class="logo">
+                    <i class="fas fa-bus"></i>
+                    Lets<span>Book</span>
+                </div>
+                <nav class="nav-menu">
+                    <a href="#" class="active">Bus Tickets</a>
+                    <a href="my-bookings.html">My Bookings</a>
+                    <a href="offers.html">Offers</a>
+                    <a href="help-center.html">Help</a>
+                </nav>
+            </div>
+
+            <div class="header-actions">
+                <div class="profile-container" id="profileContainer" style="display: none;">
+                    <div class="profile-icon" onclick="toggleProfileMenu()">
+                        <img id="headerProfileImage" src="" style="width: 45px; height: 45px; border-radius: 50%; display: none; object-fit: cover;">
+                        <span id="profileInitial">👤</span>
+                    </div>
+                    <div class="profile-menu" id="profileMenu">
+                        <div class="profile-header">
+                            <span class="profile-name" id="profileFullName">User Name</span>
+                            <span class="profile-email" id="profileEmail">user@example.com</span>
+                        </div>
+                        <div class="profile-menu-item" onclick="location.href='/profile'">
+                            <i class="fas fa-user-circle"></i> Profile Settings
+                        </div>
+                        <div class="profile-menu-item" onclick="location.href='/my-bookings'">
+                            <i class="fas fa-ticket-alt"></i> My Bookings
+                        </div>
+                        <div class="profile-menu-item" onclick="location.href='/history'">
+                            <i class="fas fa-history"></i> Ticket History
+                        </div>
+                        <div class="profile-menu-item" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </div>
+                    </div>
+                </div>
+                <a href="login.html" class="login-btn" id="loginBtn">Sign In</a>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-left">
+                <div class="hero-badge">
+                    <i class="fas fa-star"></i> India's Most Trusted
+                </div>
+                <h1>
+                    Book Bus Tickets
+                    <span>in 60 Seconds</span>
+                </h1>
+                <p>5000+ routes • 2000+ buses • 24/7 support • Best prices guaranteed</p>
+
+                <!-- Search Box -->
+                <div class="search-wrapper">
+                    <div class="search-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <input type="text" placeholder="From" id="from" autocomplete="off">
+                    </div>
+                    <div class="search-item">
+                        <i class="fas fa-flag-checkered"></i>
+                        <input type="text" placeholder="To" id="to" autocomplete="off">
+                    </div>
+                    <div class="search-item">
+                        <i class="fas fa-calendar-alt"></i>
+                        <input type="date" id="travelDate">
+                    </div>
+                    <button class="search-btn" id="searchBtn">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                </div>
+
+                <!-- Popular Routes -->
+                <div class="popular-routes">
+                    <span>Popular Routes:</span>
+                    <a href="#" onclick="setRoute('Mumbai', 'Pune')">Mumbai → Pune</a>
+                    <a href="#" onclick="setRoute('Delhi', 'Jaipur')">Delhi → Jaipur</a>
+                    <a href="#" onclick="setRoute('Bangalore', 'Chennai')">Bangalore → Chennai</a>
+                    <a href="#" onclick="setRoute('Kolkata', 'Bhubaneswar')">Kolkata → Bhubaneswar</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bus List Section -->
+        <section class="bus-list-section">
+            <div class="section-header">
+                <h2>Available Buses</h2>
+                <span id="routeInfo"><i class="fas fa-route"></i> All Routes • Today</span>
+            </div>
+            <div class="bus-list" id="busList">
+                <div class="loading-spinner">
+                    <i class="fas fa-spinner fa-spin"></i> Loading buses...
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <div class="section-title">
+                <h2>Why Choose Lets Book?</h2>
+                <p>Your comfort is our priority</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Safe Travel</h3>
+                    <p>Sanitized buses & trained staff</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>24/7 Support</h3>
+                    <p>Customer support anytime</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-tag"></i>
+                    </div>
+                    <h3>Best Price</h3>
+                    <p>Lowest price guaranteed</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-wifi"></i>
+                    </div>
+                    <h3>Free WiFi</h3>
+                    <p>Stay connected on the go</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Offers Section -->
+        <section class="offers-section">
+            <div class="section-title">
+                <h2><i class="fas fa-fire"></i> Trending Offers</h2>
+                <a href="offers.html">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="offers-grid" id="offersGrid">
+                <!-- Offers loaded dynamically -->
+            </div>
+        </section>
+
+        <!-- Download App Section -->
+        <section class="download-section">
+            <div class="download-content">
+                <div class="download-text">
+                    <h2>Download the Lets Book App</h2>
+                    <p>Get exclusive offers, track your bus, and manage bookings on the go</p>
+                    <div class="app-buttons">
+                        <a href="#" class="app-btn">
+                            <i class="fab fa-google-play"></i> Google Play
+                        </a>
+                        <a href="#" class="app-btn">
+                            <i class="fab fa-apple"></i> App Store
+                        </a>
+                    </div>
+                </div>
+                <div class="download-image">
+                    <i class="fas fa-qrcode"></i>
+                    <span>Scan to Download</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="main-footer">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Lets Book</h4>
+                    <p>India's most trusted bus booking platform with 10M+ happy customers.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                        <li><a href="press.html">Press</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="help-center.html">Help Center</a></li>
+                        <li><a href="cancellation-policy.html">Cancellation Policy</a></li>
+                        <li><a href="refund-policy.html">Refund Policy</a></li>
+                        <li><a href="faq.html">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="terms.html">Terms & Conditions</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="security.html">Security</a></li>
+                        <li><a href="cookie-policy.html">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>© 2024 Lets Book. All rights reserved.</div>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-amex"></i>
+                    <i class="fab fa-google-pay"></i>
+                    <i class="fab fa-apple-pay"></i>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="common.js"></script>
+</body>
+</html>

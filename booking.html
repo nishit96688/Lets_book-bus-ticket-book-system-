@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Tickets - Lets Book</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .booking-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 30px;
+            align-items: start;
+        }
+
+        /* Left Column */
+        .left-column {
+            background: white;
+            border-radius: 24px;
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+        }
+
+        /* Bus Info Card */
+        .bus-info-card {
+            padding: 28px;
+            border-bottom: 1px solid #e2e8f0;
+            background: white;
+        }
+
+        .bus-info-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .bus-info-header h2 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .bus-type-badge {
+            background: #eef2ff;
+            color: #2563eb;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .bus-route-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .route-point {
+            text-align: center;
+        }
+
+        .route-point .time {
+            font-size: 28px;
+            font-weight: 800;
+            color: #2563eb;
+        }
+
+        .route-point .city {
+            font-size: 16px;
+            font-weight: 600;
+            color: #334155;
+            margin-top: 6px;
+        }
+
+        .route-duration {
+            color: #64748b;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 0 20px;
+        }
+
+        /* Date Selector */
+        .date-selector-section {
+            padding: 20px 28px;
+            border-bottom: 1px solid #e2e8f0;
+            background: #fafcff;
+        }
+
+        .date-selector-section label {
+            display: block;
+            margin-bottom: 12px;
+            color: #334155;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .date-options {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .date-option {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 12px 16px;
+            min-width: 85px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .date-option:hover {
+            border-color: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+        }
+
+        .date-option.selected {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .date-option .day {
+            font-size: 13px;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .date-option .date-num {
+            font-size: 22px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .date-option .month {
+            font-size: 11px;
+            color: #64748b;
+        }
+
+        .today-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #2563eb;
+            color: white;
+            font-size: 9px;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        /* Seat Layout */
+        .seat-layout-section {
+            padding: 28px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .seat-legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #475569;
+        }
+
+        .legend-dot {
+            width: 28px;
+            height: 28px;
+            border-radius: 10px;
+        }
+
+        .legend-dot.available {
+            background: white;
+            border: 2px solid #2563eb;
+        }
+
+        .legend-dot.booked {
+            background: #e2e8f0;
+            border: 2px solid #cbd5e1;
+        }
+
+        .legend-dot.selected {
+            background: #2563eb;
+            border: 2px solid #2563eb;
+        }
+
+        /* Seat Grid */
+        .seat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            max-width: 450px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 24px;
+        }
+
+        .seat {
+            width: 65px;
+            height: 65px;
+            background: white;
+            border: 2px solid #2563eb;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+            color: #2563eb;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin: 0 auto;
+        }
+
+        .seat:hover:not(.booked) {
+            background: #dbeafe;
+            transform: scale(1.05);
+        }
+
+        .seat.selected {
+            background: #2563eb;
+            color: white;
+            border-color: #2563eb;
+        }
+
+        .seat.booked {
+            background: #e2e8f0;
+            border-color: #cbd5e1;
+            color: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .fare-display {
+            text-align: center;
+            margin-top: 30px;
+            padding: 16px 24px;
+            background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+            border-radius: 60px;
+            display: inline-block;
+            width: auto;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .fare-display .label {
+            font-size: 13px;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .fare-display .amount {
+            font-size: 28px;
+            font-weight: 800;
+            color: #2563eb;
+        }
+
+        /* Right Column - Booking Summary */
+        .right-column {
+            position: sticky;
+            top: 20px;
+        }
+
+        .booking-summary {
+            background: white;
+            border-radius: 24px;
+            padding: 28px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+        }
+
+        .booking-summary h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 15px;
+            color: #475569;
+        }
+
+        .summary-total {
+            font-size: 20px;
+            font-weight: 800;
+            color: #2563eb;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #e2e8f0;
+        }
+
+        .selected-seats {
+            margin: 20px 0;
+            padding: 16px;
+            background: #f8fafc;
+            border-radius: 16px;
+        }
+
+        .selected-seats strong {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 13px;
+            color: #475569;
+        }
+
+        .seat-tag {
+            display: inline-block;
+            padding: 6px 14px;
+            background: #2563eb;
+            color: white;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            margin: 0 6px 6px 0;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #334155;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            font-size: 14px;
+            transition: all 0.2s;
+            background: #f8fafc;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #2563eb;
+            outline: none;
+            background: white;
+        }
+
+        .done-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .done-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+        }
+
+        .done-btn:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .back-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 20px;
+            color: #64748b;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        @media (max-width: 1000px) {
+            .booking-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .right-column {
+                position: static;
+            }
+            
+            .seat {
+                width: 55px;
+                height: 55px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .seat {
+                width: 45px;
+                height: 45px;
+                font-size: 13px;
+            }
+            
+            .date-option {
+                padding: 8px 12px;
+                min-width: 70px;
+            }
+            
+            .date-option .date-num {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="booking-container">
+        <!-- Left Column -->
+        <div class="left-column">
+            <!-- Bus Info -->
+            <div class="bus-info-card">
+                <div class="bus-info-header">
+                    <h2 id="busName">Loading...</h2>
+                    <span class="bus-type-badge" id="busType">-</span>
+                </div>
+                <div class="bus-route-info">
+                    <div class="route-point">
+                        <div class="time" id="departureTime">--:--</div>
+                        <div class="city" id="source">-</div>
+                    </div>
+                    <div class="route-duration" id="duration">-</div>
+                    <div class="route-point">
+                        <div class="time" id="arrivalTime">--:--</div>
+                        <div class="city" id="destination">-</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Date Selector -->
+            <div class="date-selector-section">
+                <label><i class="fas fa-calendar-alt"></i> Select Journey Date</label>
+                <div class="date-options" id="dateSelector">
+                    <!-- Dates will be added here -->
+                </div>
+                <p style="font-size: 12px; color: #94a3b8; margin-top: 12px;">
+                    <i class="fas fa-info-circle"></i> You can book up to 7 days in advance
+                </p>
+            </div>
+
+            <!-- Seat Selection -->
+            <div class="seat-layout-section">
+                <div class="section-title">Select Your Seat</div>
+                
+                <div class="seat-legend">
+                    <div class="legend-item">
+                        <div class="legend-dot available"></div>
+                        <span>Available</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot booked"></div>
+                        <span>Booked</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot selected"></div>
+                        <span>Selected</span>
+                    </div>
+                </div>
+
+                <div class="seat-grid" id="seatGrid">
+                    <!-- Seats will be generated here -->
+                </div>
+
+                <div class="fare-display">
+                    <div class="label">Total Fare</div>
+                    <div class="amount">₹<span id="totalFare">0</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column - Booking Summary -->
+        <div class="right-column">
+            <div class="booking-summary">
+                <h3><i class="fas fa-receipt"></i> Booking Summary</h3>
+                
+                <div class="summary-row">
+                    <span>Bus Fare</span>
+                    <span>₹<span id="farePerSeat">0</span> <small>/seat</small></span>
+                </div>
+                
+                <div class="selected-seats" id="selectedSeatsBox" style="display: none;">
+                    <strong><i class="fas fa-chair"></i> Selected Seats:</strong>
+                    <div id="selectedSeatsList"></div>
+                </div>
+
+                <div class="summary-row summary-total">
+                    <span>Total Amount</span>
+                    <span>₹<span id="totalAmount">0</span></span>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Full Name</label>
+                    <input type="text" id="passengerName" placeholder="Enter your name">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-calendar"></i> Age</label>
+                    <input type="number" id="passengerAge" placeholder="Enter age">
+                </div>
+
+                <!-- Offer Section -->
+<div class="offer-section" style="margin: 20px 0; padding: 16px; background: #fef3c7; border-radius: 16px;">
+    <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+        <i class="fas fa-tag" style="color: #f59e0b; font-size: 20px;"></i>
+        <input type="text" id="offerCode" placeholder="Enter offer code (e.g., FIRST20)" style="flex: 1; padding: 10px 16px; border: 2px solid #e2e8f0; border-radius: 40px; font-size: 14px;">
+        <button id="applyOfferBtn" style="background: #f59e0b; color: white; border: none; padding: 10px 24px; border-radius: 40px; font-weight: 600; cursor: pointer;">Apply</button>
+    </div>
+    <div id="offerMessage" style="font-size: 12px; margin-top: 10px; color: #92400e;"></div>
+</div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-venus-mars"></i> Gender</label>
+                    <select id="passengerGender">
+                        <option value="">Select</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <button class="done-btn" id="doneBtn" disabled>
+                    <i class="fas fa-check-circle"></i> Proceed to Payment
+                </button>
+
+                <a href="/" class="back-home">
+                    <i class="fas fa-arrow-left"></i> Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="booking.js"></script>
+    <script src="common.js"></script>
+</body>
+</html>

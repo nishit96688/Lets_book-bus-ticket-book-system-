@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Lets Book</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+        }
+        .page-wrapper {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 60px 30px;
+        }
+        .hero-section {
+            text-align: center;
+            margin-bottom: 60px;
+            color: white;
+        }
+        .hero-section h1 {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            animation: fadeInDown 0.8s ease;
+        }
+        .hero-section h1 i {
+            margin-right: 15px;
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 50%;
+        }
+        .hero-section p {
+            font-size: 20px;
+            opacity: 0.9;
+            animation: fadeInUp 0.8s ease;
+        }
+        .content-card {
+            background: white;
+            border-radius: 40px;
+            padding: 50px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            animation: fadeIn 1s ease;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin: 50px 0;
+        }
+        .stat-card {
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+            border-radius: 24px;
+            padding: 35px 20px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid #e2e8f0;
+        }
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 35px rgba(0,0,0,0.1);
+            border-color: #2563eb;
+        }
+        .stat-card i {
+            font-size: 48px;
+            color: #2563eb;
+            margin-bottom: 20px;
+        }
+        .stat-card .number {
+            font-size: 36px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+        .stat-card .label {
+            font-size: 14px;
+            color: #64748b;
+            margin-top: 8px;
+        }
+        .mission-vision {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 50px 0;
+        }
+        .mv-card {
+            background: #f8fafc;
+            border-radius: 24px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .mv-card:hover {
+            background: #eef2ff;
+        }
+        .mv-card i {
+            font-size: 50px;
+            color: #2563eb;
+            margin-bottom: 20px;
+        }
+        .mv-card h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #0f172a;
+        }
+        .mv-card p {
+            color: #475569;
+            line-height: 1.6;
+        }
+        .features-list {
+            background: #f8fafc;
+            border-radius: 24px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+        .features-list h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #0f172a;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: white;
+            border-radius: 16px;
+        }
+        .feature-item i {
+            width: 30px;
+            color: #10b981;
+            font-size: 18px;
+        }
+        .back-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 40px;
+            padding: 12px 28px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .back-home:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+            gap: 15px;
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @media (max-width: 900px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .mission-vision { grid-template-columns: 1fr; }
+            .hero-section h1 { font-size: 36px; }
+            .page-wrapper { padding: 30px 20px; }
+            .content-card { padding: 30px; }
+        }
+        @media (max-width: 600px) {
+            .stats-grid { grid-template-columns: 1fr; }
+            .features-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="hero-section">
+            <h1><i class="fas fa-bus"></i> About Lets Book</h1>
+            <p>India's most trusted bus booking platform, redefining travel since 2024</p>
+        </div>
+
+        <div class="content-card">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-users"></i>
+                    <div class="number">10M+</div>
+                    <div class="label">Happy Customers</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-route"></i>
+                    <div class="number">5000+</div>
+                    <div class="label">Routes Covered</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-bus"></i>
+                    <div class="number">2000+</div>
+                    <div class="label">Partner Buses</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-headset"></i>
+                    <div class="number">24/7</div>
+                    <div class="label">Customer Support</div>
+                </div>
+            </div>
+
+            <div class="mission-vision">
+                <div class="mv-card">
+                    <i class="fas fa-bullseye"></i>
+                    <h3>Our Mission</h3>
+                    <p>To revolutionize bus travel in India by providing a seamless booking experience, ensuring safety and comfort, and offering the best prices guaranteed.</p>
+                </div>
+                <div class="mv-card">
+                    <i class="fas fa-eye"></i>
+                    <h3>Our Vision</h3>
+                    <p>To become India's most loved travel platform, connecting millions of travelers with safe, reliable, and affordable bus services across the nation.</p>
+                </div>
+            </div>
+
+            <div class="features-list">
+                <h3><i class="fas fa-star" style="color: #f59e0b;"></i> Why Choose Lets Book?</h3>
+                <div class="features-grid">
+                    <div class="feature-item"><i class="fas fa-check-circle"></i> Sanitized buses & trained staff</div>
+                    <div class="feature-item"><i class="fas fa-check-circle"></i> 24/7 customer support</div>
+                    <div class="feature-item"><i class="fas fa-check-circle"></i> Lowest price guaranteed</div>
+                    <div class="feature-item"><i class="fas fa-check-circle"></i> Free WiFi in select buses</div>
+                    <div class="feature-item"><i class="fas fa-check-circle"></i> Easy cancellation & refund</div>
+                    <div class="feature-item"><i class="fas fa-check-circle"></i> Secure payment gateway</div>
+                </div>
+            </div>
+
+            <a href="/" class="back-home"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>

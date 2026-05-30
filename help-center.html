@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help Center - Lets Book</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+        }
+        .page-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 30px;
+        }
+        .hero-section {
+            text-align: center;
+            margin-bottom: 50px;
+            color: white;
+        }
+        .hero-section h1 {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            animation: fadeInDown 0.8s ease;
+        }
+        .hero-section h1 i {
+            margin-right: 15px;
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 50%;
+        }
+        .hero-section p {
+            font-size: 20px;
+            opacity: 0.9;
+            animation: fadeInUp 0.8s ease;
+        }
+        .search-bar {
+            max-width: 600px;
+            margin: 0 auto 40px;
+            background: white;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            padding: 5px 5px 5px 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .search-bar i {
+            color: #94a3b8;
+            font-size: 18px;
+        }
+        .search-bar input {
+            flex: 1;
+            border: none;
+            padding: 16px 12px;
+            font-size: 16px;
+            outline: none;
+            background: transparent;
+            font-family: 'Inter', sans-serif;
+        }
+        .search-bar button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .search-bar button:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+        .content-card {
+            background: white;
+            border-radius: 40px;
+            padding: 50px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            animation: fadeIn 1s ease;
+        }
+        .help-category {
+            margin-bottom: 40px;
+        }
+        .help-category h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 4px solid #2563eb;
+            padding-left: 16px;
+        }
+        .help-category h2 i {
+            color: #2563eb;
+            font-size: 22px;
+        }
+        .help-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .help-card {
+            background: #f8fafc;
+            border-radius: 24px;
+            padding: 24px;
+            transition: all 0.3s;
+            border: 1px solid #e2e8f0;
+            cursor: pointer;
+        }
+        .help-card:hover {
+            transform: translateY(-5px);
+            border-color: #2563eb;
+            box-shadow: 0 10px 25px -5px rgba(37,99,235,0.2);
+        }
+        .help-card i {
+            font-size: 32px;
+            color: #2563eb;
+            margin-bottom: 15px;
+        }
+        .help-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+        .help-card p {
+            font-size: 14px;
+            color: #64748b;
+            line-height: 1.5;
+        }
+        .contact-section {
+            background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+            border-radius: 28px;
+            padding: 40px;
+            text-align: center;
+            margin-top: 40px;
+        }
+        .contact-section i {
+            font-size: 48px;
+            color: #2563eb;
+            margin-bottom: 15px;
+        }
+        .contact-section h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #0f172a;
+        }
+        .contact-section p {
+            color: #475569;
+            margin-bottom: 20px;
+        }
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .contact-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .contact-btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+        .back-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 40px;
+            padding: 12px 28px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .back-home:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+            gap: 15px;
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @media (max-width: 768px) {
+            .hero-section h1 { font-size: 36px; }
+            .page-wrapper { padding: 30px 20px; }
+            .content-card { padding: 30px; }
+            .search-bar { flex-wrap: wrap; background: transparent; box-shadow: none; gap: 10px; }
+            .search-bar input { background: white; border-radius: 50px; padding: 14px 20px; }
+            .search-bar button { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="hero-section">
+            <h1><i class="fas fa-headset"></i> Help Center</h1>
+            <p>How can we help you today?</p>
+        </div>
+
+        <div class="search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Search for help...">
+            <button onclick="searchHelp()">Search</button>
+        </div>
+
+        <div class="content-card">
+            <div class="help-category">
+                <h2><i class="fas fa-ticket-alt"></i> Booking & Cancellation</h2>
+                <div class="help-grid">
+                    <div class="help-card" onclick="location.href='/cancellation-policy.html'">
+                        <i class="fas fa-ban"></i>
+                        <h3>Cancellation Policy</h3>
+                        <p>Learn about cancellation charges & process</p>
+                    </div>
+                    <div class="help-card" onclick="location.href='/refund-policy.html'">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <h3>Refund Policy</h3>
+                        <p>Refund timelines & process explained</p>
+                    </div>
+                  <div class="help-card" onclick="showToast('Go to My Bookings → Select Booking → Cancel Booking', 'info')">
+    <i class="fas fa-calendar-times"></i>
+    <h3>How to Cancel Booking</h3>
+    <p>Step-by-step cancellation guide</p>
+</div>
+                    <div class="help-card" onclick="showToast('Login → My Bookings → Download Ticket', 'info')">
+                        <i class="fas fa-download"></i>
+                        <h3>Download Ticket</h3>
+                        <p>How to get your bus ticket PDF</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="help-category">
+                <h2><i class="fas fa-credit-card"></i> Payments & Offers</h2>
+                <div class="help-grid">
+                    <div class="help-card" onclick="showToast('Cash, UPI, Credit/Debit Cards, Net Banking accepted. Cash is fully functional, others coming soon!','info')">
+                        <i class="fas fa-credit-card"></i>
+                        <h3>Payment Methods</h3>
+                        <p>All payment options available</p>
+                    </div>
+                    <div class="help-card" onclick="showToast('Use codes: FIRST20 (20% off), GROUP30 (30% off for 5+ passengers), WEEKEND15 (15% off)', 'info')">
+                        <i class="fas fa-tags"></i>
+                        <h3>Offers & Coupons</h3>
+                        <p>Save up to 30% on bookings</p>
+                    </div>
+                    <div class="help-card" onclick="showToast('Enter coupon code at checkout and click Apply', 'info')">
+                        <i class="fas fa-gift"></i>
+                        <h3>How to Apply Offers</h3>
+                        <p>Step-by-step guide to use coupons</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="help-category">
+                <h2><i class="fas fa-user"></i> Account & Profile</h2>
+                <div class="help-grid">
+                    <div class="help-card" onclick="showToast('Click Forgot Password on login page → Enter email → Follow link in email', 'info')">
+                        <i class="fas fa-key"></i>
+                        <h3>Reset Password</h3>
+                        <p>Forgot password? Reset easily</p>
+                    </div>
+                    <div class="help-card" onclick="showToast('Login → Profile Icon → Profile Settings → Update details', 'info')">
+                        <i class="fas fa-user-edit"></i>
+                        <h3>Update Profile</h3>
+                        <p>Change name, phone, password</p>
+                    </div>
+                    <div class="help-card" onclick="showToast('Login → Profile → Ticket History', 'info')">
+                        <i class="fas fa-history"></i>
+                        <h3>View Booking History</h3>
+                        <p>See all your past bookings</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="help-category">
+                <h2><i class="fas fa-bus"></i> Travel & Boarding</h2>
+                <div class="help-grid">
+                    <div class="help-card" onclick="showToast('Boarding point details are mentioned in your ticket. Reach 30 mins before departure.', 'info')">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Boarding Points</h3>
+                        <p>Where to catch your bus</p>
+                    </div>
+                    <div class="help-card" onclick="showToast('Carry valid government ID (Aadhar, DL, Passport, Voter ID) along with your ticket.', 'info')">
+                        <i class="fas fa-id-card"></i>
+                        <h3>Required Documents</h3>
+                        <p>What to carry for boarding</p>
+                    </div>
+                    <div class="help-card" onclick="showToast('One suitcase up to 15kg + one handbag per passenger. Extra charges may apply for excess luggage.', 'info')">
+                        <i class="fas fa-suitcase"></i>
+                        <h3>Luggage Allowance</h3>
+                        <p>Baggage policy explained</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-section">
+                <i class="fas fa-headset"></i>
+                <h3>Still have questions?</h3>
+                <p>Our customer support team is available 24/7 to help you</p>
+                <div class="contact-buttons">
+                    <button class="contact-btn" onclick="window.location.href='mailto:support@letsbook.com'"><i class="fas fa-envelope"></i> Email Support</button>
+                    <button class="contact-btn" onclick="showToast('Call us at: 1800-123-4567', 'info')"><i class="fas fa-phone"></i> Call 24/7</button>
+                </div>
+            </div>
+
+            <a href="/" class="back-home"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        </div>
+    </div>
+
+    <script>
+        function searchHelp() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const helpCards = document.querySelectorAll('.help-card');
+            let hasResults = false;
+            
+            helpCards.forEach(card => {
+                const text = card.innerText.toLowerCase();
+                if (text.includes(searchTerm) || searchTerm === '') {
+                    card.style.display = 'block';
+                    hasResults = true;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            if (!hasResults && searchTerm !== '') {
+                showToast('No results found. Try searching for "cancel", "refund", "payment", or "password".' , 'info');
+            }
+        }
+        
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') searchHelp();
+        });
+    </script>
+    <script src="common.js"></script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Press - Lets Book</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+        }
+        .page-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 30px;
+        }
+        .hero-section {
+            text-align: center;
+            margin-bottom: 50px;
+            color: white;
+        }
+        .hero-section h1 {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            animation: fadeInDown 0.8s ease;
+        }
+        .hero-section h1 i {
+            margin-right: 15px;
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 50%;
+        }
+        .hero-section p {
+            font-size: 20px;
+            opacity: 0.9;
+            animation: fadeInUp 0.8s ease;
+        }
+        .content-card {
+            background: white;
+            border-radius: 40px;
+            padding: 40px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            animation: fadeIn 1s ease;
+        }
+        .press-item {
+            display: flex;
+            gap: 25px;
+            padding: 25px;
+            border-bottom: 1px solid #e2e8f0;
+            transition: all 0.3s;
+        }
+        .press-item:last-child {
+            border-bottom: none;
+        }
+        .press-item:hover {
+            background: #f8fafc;
+            border-radius: 20px;
+            transform: translateX(5px);
+        }
+        .press-date {
+            min-width: 110px;
+        }
+        .press-date .day {
+            font-size: 32px;
+            font-weight: 800;
+            color: #2563eb;
+            line-height: 1;
+        }
+        .press-date .month {
+            font-size: 14px;
+            color: #64748b;
+            text-transform: uppercase;
+        }
+        .press-content h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+        .press-content p {
+            color: #64748b;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+        .press-link {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: gap 0.3s;
+        }
+        .press-link:hover { gap: 10px; }
+        .media-kit {
+            background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+            border-radius: 24px;
+            padding: 30px;
+            margin-top: 30px;
+            text-align: center;
+        }
+        .media-kit h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        .media-kit-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #2563eb;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .media-kit-btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+        .back-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 40px;
+            padding: 12px 28px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .back-home:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+            gap: 15px;
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @media (max-width: 768px) {
+            .press-item { flex-direction: column; gap: 10px; }
+            .hero-section h1 { font-size: 36px; }
+            .page-wrapper { padding: 30px 20px; }
+            .content-card { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="hero-section">
+            <h1><i class="fas fa-newspaper"></i> Press & News</h1>
+            <p>Latest updates and media coverage</p>
+        </div>
+
+        <div class="content-card">
+            <div class="press-item">
+                <div class="press-date">
+                    <div class="day">15</div>
+                    <div class="month">March 2026</div>
+                </div>
+                <div class="press-content">
+                    <h3>Lets Book Raises $50M in Series B Funding</h3>
+                    <p>The company plans to expand operations to 50+ new cities across India, with a focus on Tier-2 and Tier-3 cities. The funding round was led by Sequoia Capital India.</p>
+                    <a href="#" class="press-link">Read full story →</a>
+                </div>
+            </div>
+            <div class="press-item">
+                <div class="press-date">
+                    <div class="day">10</div>
+                    <div class="month">February 2026</div>
+                </div>
+                <div class="press-content">
+                    <h3>Lets Book Named "Best Travel Tech Startup 2026"</h3>
+                    <p>Awarded by Travel & Hospitality Awards for innovation in bus booking and customer experience. The award recognizes our commitment to making travel seamless.</p>
+                    <a href="#" class="press-link">Read full story →</a>
+                </div>
+            </div>
+            <div class="press-item">
+                <div class="press-date">
+                    <div class="day">5</div>
+                    <div class="month">January 2026</div>
+                </div>
+                <div class="press-content">
+                    <h3>Lets Book Crosses 10 Million Happy Customers</h3>
+                    <p>A milestone achievement in Indian bus travel industry. In just two years, Lets Book has become one of the fastest-growing travel platforms in the country.</p>
+                    <a href="#" class="press-link">Read full story →</a>
+                </div>
+            </div>
+
+            <div class="media-kit">
+                <h3><i class="fas fa-download"></i> Media Resources</h3>
+                <p style="margin-bottom: 15px;">Download our logo, brand guidelines, and press kit</p>
+                <a href="#" class="media-kit-btn"><i class="fas fa-download"></i> Download Press Kit</a>
+            </div>
+
+            <a href="/" class="back-home"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>
